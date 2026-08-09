@@ -177,19 +177,50 @@ context; the operating ID identifies the account containing the campaigns.
 
 ## GMC Ad-Control Feed
 
-Shopify `custom.ad_status` is translated to Merchant Center
-`custom_label_1` through one complete hosted TSV. Pine serves the file at:
+Shopify advertising controls are translated to Merchant Center through one
+complete hosted TSV. Pine serves the file at:
 
 ```text
 https://pine.silkresource.com/mm-automation/feeds/gmc-ad-controls.tsv
 ```
 
-Merchant Center fetches the file through HTTPS Basic authentication. Published
-offers receive an explicit `active` or `exclude` value. Webhook changes and
-attended bulk updates regenerate this same file; neither path performs routine
-Merchant API product writes. The accepted scheduled-fetch delay avoids an
-unattended Google credential on Pine and prevents multiple supplemental sources
-from competing.
+Merchant Center fetches the file through HTTPS Basic authentication. The live
+production contract currently gives every published offer an explicit
+`custom_label_1` value of `active` or `exclude`.
+
+The first `custom_label_0` segment is
+`sought_after_standard`. It means the Shopify product has
+`custom.sought_after_design = true` and exactly `order.type = standard`. The
+existing TSV source carries this value in its `custom_label_0` column; no second
+Merchant Center source is used. Offers outside that segment remain blank and
+use the Google Ads catch-all branch. The Shopify backfill, Pine webhook support,
+hosted TSV conversion, and Merchant processing were completed on August 6,
+2026.
+
+Google Ads campaign `Performance Max - Sought After Standard` (`24112621847`)
+targets this label while excluding `custom_label_1 = exclude`. It was created
+at `$40/day` with an `80%` target ROAS and is now enabled. The products remain
+eligible in Max-2 and Max-13. Its asset group has complete text, brand,
+sitelink, and product-image creative and is currently under Google policy
+review.
+
+The approved image library contains 6 landscape, 6 square, and 5 portrait
+product crops. Plan or safely resume that exact image rollout with:
+
+```bash
+.venv/bin/python google/scripts/apply_sought_after_product_images.py
+```
+
+The live apply path requires exact customer, campaign, asset-group, new-image,
+and superseded-image confirmations. The script verifies all new links before
+removing only the two guarded temporary Max-2 image links. Source-to-asset
+mappings are documented in
+`../creative-assets/images/sought-after-standard.md`.
+
+Webhook changes and attended bulk updates regenerate this same file; neither
+path performs routine Merchant API product writes. The accepted scheduled-fetch
+delay avoids an unattended Google credential on Pine and prevents multiple
+supplemental sources from competing.
 
 The production file source is `SR Ad Controls Hosted TSV` (`10702577630`). The
 historical API-input source (`10696160670`) was deleted on August 6, 2026 after

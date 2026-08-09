@@ -45,6 +45,10 @@ sr-ads/
   business-trends/
     investigations/   Cross-channel demand and business analysis
 
+  creative-assets/
+    README.md          Platform-neutral asset library conventions
+    sitelinks/         Reusable sitelink copy, URLs, rationale, and mappings
+
   requirements.txt    Shared Python dependencies
 ```
 
@@ -60,6 +64,11 @@ campaign listing, budget updates, and campaign status changes.
 Shared code should move out of a channel folder only when at least two channels
 actually use the same workflow. Prefer a purpose-specific shared folder, such as
 `audiences/`, over a generic utility directory.
+
+Shared ad copy and destination concepts belong in `creative-assets/`. Keep the
+canonical customer-facing language platform-neutral there, then record IDs,
+associations, and platform-specific constraints in each asset file's platform
+mapping section.
 
 If the codebase grows into a larger application, reusable implementation code
 can move into an importable package such as `src/sr_ads/google/`, while the
