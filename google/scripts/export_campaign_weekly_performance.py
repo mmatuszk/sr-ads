@@ -13,6 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from google.ads.googleads.client import GoogleAdsClient
+from google_ads_auth import load_ads_client
 from google.ads.googleads.errors import GoogleAdsException
 
 from verify_google_ads_access import DEFAULT_CONFIG, load_config
@@ -46,7 +47,7 @@ def build_client(config: dict[str, str], *, direct: bool) -> GoogleAdsClient:
     }
     if not direct:
         client_config["login_customer_id"] = config["login_customer_id"]
-    return GoogleAdsClient.load_from_dict(client_config)
+    return load_ads_client(client_config)
 
 
 def get_account_metadata(service: object, customer_id: str) -> AccountMetadata:

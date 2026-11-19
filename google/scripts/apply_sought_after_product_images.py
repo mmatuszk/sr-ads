@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from google.ads.googleads.client import GoogleAdsClient
+from google_ads_auth import load_ads_client
 from google.ads.googleads.errors import GoogleAdsException
 
 
@@ -93,7 +94,7 @@ def load_config(path: Path) -> dict[str, str]:
 
 
 def make_client(config: dict[str, str]) -> GoogleAdsClient:
-    return GoogleAdsClient.load_from_dict(
+    return load_ads_client(
         {
             "developer_token": config["developer_token"],
             "login_customer_id": config["login_customer_id"],

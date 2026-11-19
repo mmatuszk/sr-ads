@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify read-only Google Ads API access using ADC credentials."""
+"""Verify read-only Google Ads API access using dedicated Ads-only OAuth."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from google.ads.googleads.client import GoogleAdsClient
+from google_ads_auth import load_ads_client
 from google.ads.googleads.errors import GoogleAdsException
 
 
@@ -43,7 +44,7 @@ def verify_access(config: dict[str, str], *, direct: bool = False) -> None:
     if not direct:
         client_config["login_customer_id"] = config["login_customer_id"]
 
-    client = GoogleAdsClient.load_from_dict(client_config)
+    client = load_ads_client(client_config)
     service = client.get_service("GoogleAdsService")
 
     customer_rows = service.search(
