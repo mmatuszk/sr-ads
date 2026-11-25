@@ -1,0 +1,250 @@
+[
+  {
+    "campaign": {
+      "resource_name": "customers/5626118344/campaigns/20647427212",
+      "status": 2,
+      "name": "Performance Max-2",
+      "id": "20647427212",
+      "primary_status": 0,
+      "primary_status_reasons": [],
+      "serving_status": 0,
+      "bidding_strategy_system_status": 0,
+      "ad_serving_optimization_status": 0,
+      "advertising_channel_type": 0,
+      "advertising_channel_sub_type": 0,
+      "url_custom_parameters": [],
+      "labels": [],
+      "experiment_type": 0,
+      "bidding_strategy_type": 0,
+      "accessible_bidding_strategy": "",
+      "frequency_caps": [],
+      "payment_mode": 0,
+      "excluded_parent_asset_field_types": [],
+      "excluded_parent_asset_set_types": [],
+      "asset_automation_settings": [],
+      "keyword_match_type": 0,
+      "contains_eu_political_advertising": 0,
+      "feed_types": [],
+      "missing_eu_political_advertising_declaration": false
+    },
+    "asset": {
+      "resource_name": "customers/5626118344/assets/443073669570",
+      "id": "443073669570",
+      "name": "SR Black Friday 2026 Sitelink",
+      "final_urls": [
+        "https://silkresource.com/collections/sale"
+      ],
+      "sitelink_asset": {
+        "link_text": "Black Friday Sale",
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-07",
+        "description1": "",
+        "description2": "",
+        "ad_schedule_targets": []
+      },
+      "type_": 0,
+      "final_mobile_urls": [],
+      "url_custom_parameters": [],
+      "source": 0,
+      "field_type_policy_summaries": []
+    },
+    "campaign_asset": {
+      "resource_name": "customers/5626118344/campaignAssets/20647427212~443073669570~SITELINK",
+      "field_type": 13,
+      "status": 2,
+      "primary_status": 5,
+      "source": 0,
+      "primary_status_details": [],
+      "primary_status_reasons": []
+    }
+  },
+  {
+    "campaign": {
+      "resource_name": "customers/5626118344/campaigns/24338924341",
+      "status": 2,
+      "name": "Scalamandre Search",
+      "id": "24338924341",
+      "primary_status": 0,
+      "primary_status_reasons": [],
+      "serving_status": 0,
+      "bidding_strategy_system_status": 0,
+      "ad_serving_optimization_status": 0,
+      "advertising_channel_type": 0,
+      "advertising_channel_sub_type": 0,
+      "url_custom_parameters": [],
+      "labels": [],
+      "experiment_type": 0,
+      "bidding_strategy_type": 0,
+      "accessible_bidding_strategy": "",
+      "frequency_caps": [],
+      "payment_mode": 0,
+      "excluded_parent_asset_field_types": [],
+      "excluded_parent_asset_set_types": [],
+      "asset_automation_settings": [],
+      "keyword_match_type": 0,
+      "contains_eu_political_advertising": 0,
+      "feed_types": [],
+      "missing_eu_political_advertising_declaration": false
+    },
+    "asset": {
+      "resource_name": "customers/5626118344/assets/443073669570",
+      "id": "443073669570",
+      "name": "SR Black Friday 2026 Sitelink",
+      "final_urls": [
+        "https://silkresource.com/collections/sale"
+      ],
+      "sitelink_asset": {
+        "link_text": "Black Friday Sale",
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-07",
+        "description1": "",
+        "description2": "",
+        "ad_schedule_targets": []
+      },
+      "type_": 0,
+      "final_mobile_urls": [],
+      "url_custom_parameters": [],
+      "source": 0,
+      "field_type_policy_summaries": []
+    },
+    "campaign_asset": {
+      "resource_name": "customers/5626118344/campaignAssets/24338924341~443073669570~SITELINK",
+      "field_type": 13,
+      "status": 2,
+      "primary_status": 5,
+      "source": 0,
+      "primary_status_details": [],
+      "primary_status_reasons": []
+    }
+  },
+  {
+    "campaign": {
+      "resource_name": "customers/5626118344/campaigns/20647427212",
+      "status": 2,
+      "name": "Performance Max-2",
+      "id": "20647427212",
+      "primary_status": 0,
+      "primary_status_reasons": [],
+      "serving_status": 0,
+      "bidding_strategy_system_status": 0,
+      "ad_serving_optimization_status": 0,
+      "advertising_channel_type": 0,
+      "advertising_channel_sub_type": 0,
+      "url_custom_parameters": [],
+      "labels": [],
+      "experiment_type": 0,
+      "bidding_strategy_type": 0,
+      "accessible_bidding_strategy": "",
+      "frequency_caps": [],
+      "payment_mode": 0,
+      "excluded_parent_asset_field_types": [],
+      "excluded_parent_asset_set_types": [],
+      "asset_automation_settings": [],
+      "keyword_match_type": 0,
+      "contains_eu_political_advertising": 0,
+      "feed_types": [],
+      "missing_eu_political_advertising_declaration": false
+    },
+    "asset": {
+      "resource_name": "customers/5626118344/assets/442898669471",
+      "id": "442898669471",
+      "name": "SR Black Friday 2026 Promotion",
+      "final_urls": [
+        "https://silkresource.com/collections/sale"
+      ],
+      "promotion_asset": {
+        "promotion_target": "Selected items",
+        "percent_off": "100000",
+        "redemption_start_date": "2026-11-27",
+        "redemption_end_date": "2026-12-07",
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-07",
+        "discount_modifier": 0,
+        "occasion": 0,
+        "language_code": "",
+        "ad_schedule_targets": [],
+        "terms_and_conditions_text": "",
+        "terms_and_conditions_uri": ""
+      },
+      "type_": 0,
+      "final_mobile_urls": [],
+      "url_custom_parameters": [],
+      "source": 0,
+      "field_type_policy_summaries": []
+    },
+    "campaign_asset": {
+      "resource_name": "customers/5626118344/campaignAssets/20647427212~442898669471~PROMOTION",
+      "field_type": 10,
+      "status": 2,
+      "primary_status": 5,
+      "source": 0,
+      "primary_status_details": [],
+      "primary_status_reasons": []
+    }
+  },
+  {
+    "campaign": {
+      "resource_name": "customers/5626118344/campaigns/24338924341",
+      "status": 2,
+      "name": "Scalamandre Search",
+      "id": "24338924341",
+      "primary_status": 0,
+      "primary_status_reasons": [],
+      "serving_status": 0,
+      "bidding_strategy_system_status": 0,
+      "ad_serving_optimization_status": 0,
+      "advertising_channel_type": 0,
+      "advertising_channel_sub_type": 0,
+      "url_custom_parameters": [],
+      "labels": [],
+      "experiment_type": 0,
+      "bidding_strategy_type": 0,
+      "accessible_bidding_strategy": "",
+      "frequency_caps": [],
+      "payment_mode": 0,
+      "excluded_parent_asset_field_types": [],
+      "excluded_parent_asset_set_types": [],
+      "asset_automation_settings": [],
+      "keyword_match_type": 0,
+      "contains_eu_political_advertising": 0,
+      "feed_types": [],
+      "missing_eu_political_advertising_declaration": false
+    },
+    "asset": {
+      "resource_name": "customers/5626118344/assets/442898669471",
+      "id": "442898669471",
+      "name": "SR Black Friday 2026 Promotion",
+      "final_urls": [
+        "https://silkresource.com/collections/sale"
+      ],
+      "promotion_asset": {
+        "promotion_target": "Selected items",
+        "percent_off": "100000",
+        "redemption_start_date": "2026-11-27",
+        "redemption_end_date": "2026-12-07",
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-07",
+        "discount_modifier": 0,
+        "occasion": 0,
+        "language_code": "",
+        "ad_schedule_targets": [],
+        "terms_and_conditions_text": "",
+        "terms_and_conditions_uri": ""
+      },
+      "type_": 0,
+      "final_mobile_urls": [],
+      "url_custom_parameters": [],
+      "source": 0,
+      "field_type_policy_summaries": []
+    },
+    "campaign_asset": {
+      "resource_name": "customers/5626118344/campaignAssets/24338924341~442898669471~PROMOTION",
+      "field_type": 10,
+      "status": 2,
+      "primary_status": 5,
+      "source": 0,
+      "primary_status_details": [],
+      "primary_status_reasons": []
+    }
+  }
+]

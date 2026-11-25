@@ -1,0 +1,38 @@
+[
+  {
+    "campaign": 20647427212,
+    "asset": 443073669570,
+    "status": "ENABLED",
+    "primary_status": "PENDING",
+    "reasons": [
+      "ASSET_UNDER_REVIEW"
+    ]
+  },
+  {
+    "campaign": 24338924341,
+    "asset": 443073669570,
+    "status": "ENABLED",
+    "primary_status": "PENDING",
+    "reasons": [
+      "ASSET_UNDER_REVIEW"
+    ]
+  },
+  {
+    "campaign": 20647427212,
+    "asset": 442898669471,
+    "status": "ENABLED",
+    "primary_status": "PENDING",
+    "reasons": [
+      "ASSET_UNDER_REVIEW"
+    ]
+  },
+  {
+    "campaign": 24338924341,
+    "asset": 442898669471,
+    "status": "ENABLED",
+    "primary_status": "PENDING",
+    "reasons": [
+      "ASSET_UNDER_REVIEW"
+    ]
+  }
+]

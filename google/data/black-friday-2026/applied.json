@@ -1,0 +1,186 @@
+{
+  "timestamp": "2026-11-25T19:00:32.328801+00:00",
+  "customer_id": "5626118344",
+  "before": {
+    "20647427212": {
+      "name": "Performance Max-2",
+      "channel": "PERFORMANCE_MAX",
+      "budget_resource": "customers/5626118344/campaignBudgets/13023160697",
+      "budget_micros": 215000000
+    },
+    "24338924341": {
+      "name": "Scalamandre Search",
+      "channel": "SEARCH",
+      "budget_resource": "customers/5626118344/campaignBudgets/15936866128",
+      "budget_micros": 30000000
+    }
+  },
+  "start": "2026-11-27",
+  "end": "2026-12-07",
+  "url": "https://silkresource.com/collections/sale",
+  "operations": [
+    {
+      "asset_operation": {
+        "create": {
+          "resource_name": "customers/5626118344/assets/-1",
+          "name": "SR Black Friday 2026 Promotion",
+          "final_urls": [
+            "https://silkresource.com/collections/sale"
+          ],
+          "promotion_asset": {
+            "promotion_target": "Selected items",
+            "percent_off": "100000",
+            "redemption_start_date": "2026-11-27",
+            "redemption_end_date": "2026-12-07",
+            "occasion": 11,
+            "language_code": "en",
+            "start_date": "2026-11-27",
+            "end_date": "2026-12-07",
+            "terms_and_conditions_text": "10% off selected items. Sale prices displayed. No code required.",
+            "discount_modifier": 0,
+            "ad_schedule_targets": [],
+            "terms_and_conditions_uri": ""
+          },
+          "type_": 0,
+          "final_mobile_urls": [],
+          "url_custom_parameters": [],
+          "source": 0,
+          "field_type_policy_summaries": []
+        }
+      }
+    },
+    {
+      "asset_operation": {
+        "create": {
+          "resource_name": "customers/5626118344/assets/-2",
+          "name": "SR Black Friday 2026 Sitelink",
+          "final_urls": [
+            "https://silkresource.com/collections/sale"
+          ],
+          "sitelink_asset": {
+            "link_text": "Black Friday Sale",
+            "description1": "10% off selected items",
+            "description2": "Sale prices shown. No code needed.",
+            "start_date": "2026-11-27",
+            "end_date": "2026-12-07",
+            "ad_schedule_targets": []
+          },
+          "type_": 0,
+          "final_mobile_urls": [],
+          "url_custom_parameters": [],
+          "source": 0,
+          "field_type_policy_summaries": []
+        }
+      }
+    },
+    {
+      "campaign_asset_operation": {
+        "create": {
+          "field_type": 10,
+          "status": 2,
+          "campaign": "customers/5626118344/campaigns/20647427212",
+          "asset": "customers/5626118344/assets/-1",
+          "resource_name": "",
+          "source": 0,
+          "primary_status": 0,
+          "primary_status_details": [],
+          "primary_status_reasons": []
+        }
+      }
+    },
+    {
+      "campaign_asset_operation": {
+        "create": {
+          "field_type": 13,
+          "status": 2,
+          "campaign": "customers/5626118344/campaigns/20647427212",
+          "asset": "customers/5626118344/assets/-2",
+          "resource_name": "",
+          "source": 0,
+          "primary_status": 0,
+          "primary_status_details": [],
+          "primary_status_reasons": []
+        }
+      }
+    },
+    {
+      "campaign_asset_operation": {
+        "create": {
+          "field_type": 10,
+          "status": 2,
+          "campaign": "customers/5626118344/campaigns/24338924341",
+          "asset": "customers/5626118344/assets/-1",
+          "resource_name": "",
+          "source": 0,
+          "primary_status": 0,
+          "primary_status_details": [],
+          "primary_status_reasons": []
+        }
+      }
+    },
+    {
+      "campaign_asset_operation": {
+        "create": {
+          "field_type": 13,
+          "status": 2,
+          "campaign": "customers/5626118344/campaigns/24338924341",
+          "asset": "customers/5626118344/assets/-2",
+          "resource_name": "",
+          "source": 0,
+          "primary_status": 0,
+          "primary_status_details": [],
+          "primary_status_reasons": []
+        }
+      }
+    }
+  ],
+  "response": {
+    "mutate_operation_responses": [
+      {
+        "asset_result": {
+          "resource_name": "customers/5626118344/assets/442898669471"
+        }
+      },
+      {
+        "asset_result": {
+          "resource_name": "customers/5626118344/assets/443073669570"
+        }
+      },
+      {
+        "campaign_asset_result": {
+          "resource_name": "customers/5626118344/campaignAssets/20647427212~442898669471~PROMOTION"
+        }
+      },
+      {
+        "campaign_asset_result": {
+          "resource_name": "customers/5626118344/campaignAssets/20647427212~443073669570~SITELINK"
+        }
+      },
+      {
+        "campaign_asset_result": {
+          "resource_name": "customers/5626118344/campaignAssets/24338924341~442898669471~PROMOTION"
+        }
+      },
+      {
+        "campaign_asset_result": {
+          "resource_name": "customers/5626118344/campaignAssets/24338924341~443073669570~SITELINK"
+        }
+      }
+    ]
+  },
+  "after": {
+    "20647427212": {
+      "name": "Performance Max-2",
+      "channel": "PERFORMANCE_MAX",
+      "budget_resource": "customers/5626118344/campaignBudgets/13023160697",
+      "budget_micros": 215000000
+    },
+    "24338924341": {
+      "name": "Scalamandre Search",
+      "channel": "SEARCH",
+      "budget_resource": "customers/5626118344/campaignBudgets/15936866128",
+      "budget_micros": 30000000
+    }
+  },
+  "budgets_and_campaigns_unchanged": true
+}
