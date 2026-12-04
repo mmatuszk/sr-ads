@@ -30,6 +30,13 @@ Republishing any removed item would require a separately approved change.
 
 ## Follow-up
 
+The [historical ROAS comparison](../investigations/2026-12-03-product-clicks/exclusion-roas-comparison.md)
+records the 90-day account-level subtraction: actual 3.26× versus 4.11× without
+the removed cohort (25.8% higher historical ratio). The cohort consumed 21.5%
+of spend and contributed 1.3% of attributed revenue. This is not observed
+post-removal performance or a forecast of budget reallocation. The linked HTML
+report now includes the comparison and its qualifications.
+
 One-time Codex heartbeat `recheck-two-retained-pinterest-products` scheduled for
 January 2, 2027 at 09:00 America/Los_Angeles. It will review the latest 30 complete
 reporting days for the two retained products, compare the original baseline,
