@@ -12,3 +12,7 @@ audiences/runs/*/output/customer_match_*.csv
 
 # Large, reproducible Google Ads product-level exports.
 google/data/campaign-performance/*/performance-max-2-weekly-products.csv
+
+# Private/generated Pinterest product-review evidence and report artifacts.
+pinterest/investigations/2026-12-03-product-clicks/*.json
+outputs/pinterest-product-review-2026-12-03/

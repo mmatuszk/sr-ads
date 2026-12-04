@@ -1,0 +1,91 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const source=path.join(root,'pinterest/investigations/2026-12-03-product-clicks/review-data.json');
+const outputDir=path.join(root,'outputs/pinterest-product-review-2026-12-03');
+const resolveRuntime=createRequire(path.join(outputDir,'package.json'));
+const {Workbook,SpreadsheetFile}=await import(pathToFileURL(resolveRuntime.resolve('@oai/artifact-tool')).href);
+const {products,raw,summary}=JSON.parse(await fs.readFile(source,'utf8'));
+await fs.mkdir(outputDir,{recursive:true});
+const wb=Workbook.create();
+const sheet=wb.worksheets.add('Products');
+const inputs=wb.worksheets.add('Feed item source');
+const headers=['Spend rank','Product','Ad spend (USD)','Impressions','Outbound clicks','Pin clicks',
+ 'Attributed checkouts','Attributed value (USD)','ROAS','Earlier prospect spend','Earlier prospect checkouts',
+ 'Earlier prospect value','Earlier prospect ROAS','Review flag','Pinterest item ID','Product link'];
+const first=10,last=first+products.length-1;
+sheet.showGridLines=false;sheet.tabColor='#6C3543';
+sheet.getRange(`A2:P${last}`).format.font={name:'Arial',size:10};
+sheet.getRange('A2').values=[['Pinterest product spend review']];
+sheet.getRange('A2').format.font={name:'Arial',size:14,bold:true};
+sheet.getRange('A3').values=[['September 4–December 2, 2026. Items with $100+ spend across both catalog ad groups. No exclusions applied.']];
+sheet.getRange('A4').values=[['Earlier columns: Sep 4–Nov 2, prospecting only. n.a. = not in earlier top 100, not zero; not an ad-cohort maturity test.']];
+sheet.getRange('A5').values=[['30-day click / 30-day view; conversion-event dates; UTC. Platform attribution, including samples; not reconciled Shopify sales.']];
+sheet.getRange('A6').values=[['Spend']];sheet.getRange('B6').formulas=[[`=SUM(C${first}:C${last})`]];
+sheet.getRange('D6').values=[['Sales value']];sheet.getRange('E6').formulas=[[`=SUM(H${first}:H${last})`]];
+sheet.getRange('G6').values=[['Products']];sheet.getRange('H6').values=[[products.length]];
+sheet.getRange('B6').setNumberFormat('$#,##0.00');sheet.getRange('E6').setNumberFormat('$#,##0.00');
+sheet.getRange('A8').values=[['Review flags compare attributed value with ad cost, not margin. Check broader Shopify sales before excluding.']];
+sheet.getRange('A9:P9').values=[headers];
+sheet.getRange(`A${first}:P${last}`).values=products.map(g=>[g.rank,g.name,g.full.spend,g.full.impressions,g.full.outbound_clicks,g.full.pin_clicks,g.full.checkouts,g.full.value,null,g.mature.spend??'n.a.',g.mature.checkouts??'n.a.',g.mature.value??'n.a.',null,null,g.feed_ids.join(', '),null]);
+sheet.getRange(`I${first}:I${last}`).formulas=products.map((_,i)=>[`=IF(C${first+i}=0,"n.a.",H${first+i}/C${first+i})`]);
+sheet.getRange(`M${first}:M${last}`).formulas=products.map((_,i)=>[`=IF(ISNUMBER(J${first+i}),IF(J${first+i}=0,"n.a.",L${first+i}/J${first+i}),"n.a.")`]);
+sheet.getRange(`N${first}:N${last}`).formulas=products.map((_,i)=>{const r=first+i;return [`=IF(C${r}=0,"No spend",IF(G${r}=0,"No attributed purchases",IF(H${r}<C${r},"Value below ad cost","Value covers ad cost")))`];});
+sheet.getRange(`P${first}:P${last}`).formulas=products.map(g=>[g.url?`=HYPERLINK("${g.url.replaceAll('"','""')}","View product")`:'="Unavailable"']);
+sheet.tables.add(`A9:P${last}`,true,'ProductSpendReview').showFilterButton=true;
+sheet.getRange('A9:P9').format={fill:'#6C3543',font:{name:'Arial',size:10,bold:true,color:'#FFFFFF'},rowHeight:34,wrapText:true,horizontalAlignment:'center',verticalAlignment:'center'};
+sheet.getRange(`A${first}:P${last}`).format.rowHeight=34;
+sheet.getRange(`A${first}:P${last}`).format.verticalAlignment='center';
+sheet.getRange(`B${first}:B${last}`).format.wrapText=true;
+sheet.getRange(`C${first}:M${last}`).format.horizontalAlignment='right';
+sheet.getRange(`C${first}:C${last}`).setNumberFormat('$#,##0.00');
+for(const col of ['H','J','L'])sheet.getRange(`${col}${first}:${col}${last}`).setNumberFormat('$#,##0.00');
+for(const col of ['I','M'])sheet.getRange(`${col}${first}:${col}${last}`).setNumberFormat('0.00"x"');
+for(const col of ['D','E','F','G','K'])sheet.getRange(`${col}${first}:${col}${last}`).setNumberFormat('#,##0');
+sheet.getRange(`O${first}:O${last}`).setNumberFormat('0');
+sheet.getRange(`N${first}:N${last}`).conditionalFormats.addCustom(`=$H${first}<$C${first}`,{fill:'#FFF0D6',font:{color:'#7A4700'}});
+sheet.getRange(`A9:A${last}`).format.columnWidth=10;
+sheet.getRange(`B9:B${last}`).format.columnWidth=66;
+sheet.getRange(`C9:M${last}`).format.columnWidth=16;
+sheet.getRange(`N9:N${last}`).format.columnWidth=25;
+sheet.getRange(`O9:O${last}`).format.columnWidth=40;
+sheet.getRange(`P9:P${last}`).format.columnWidth=18;
+sheet.freezePanes.freezeRows(9);sheet.freezePanes.freezeColumns(2);
+
+const fields=['window','feed_id','PRODUCT_ITEM_NAME','PRODUCT_ITEM_PRODUCT_URL','SPEND_IN_MICRO_DOLLAR',
+ 'IMPRESSION_1','OUTBOUND_CLICK_1','CLICKTHROUGH_1','TOTAL_CHECKOUT',
+ 'TOTAL_CHECKOUT_VALUE_IN_MICRO_DOLLAR','PRODUCT_GROUP_ID','product_key'];
+inputs.showGridLines=false;
+inputs.getRange('A2').values=[['Pinterest feed item exports']];
+inputs.getRange('A3').values=[['Source: Pinterest Campaign Manager visible top-100 item tables for each catalog ad group, December 3, 2026.']];
+inputs.getRange('A4').values=[['Both sides observed for every $100+ item. Group 4260609542466 = prospecting; 4260609542467 = retargeting.']];
+inputs.getRange('A5').values=[['Conversion-event dates, 30-day click / 30-day view, UTC; Sep 4–Dec 2. Currency inputs are micro-USD, converted from displayed cents.']];
+inputs.getRange('A6').values=[['API item metrics did not reconcile and were not used. Catalog campaign 626757012436 only; separate experiment campaigns excluded.']];
+const rlast=7+raw.length;
+inputs.getRange(`A7:L${rlast}`).format.font={name:'Arial',size:10};
+inputs.getRange('A7:L7').values=[['Window','Pinterest item ID','Product','Product URL','Spend (micro USD)','Impressions','Outbound clicks','Pin clicks','Attributed checkouts','Value (micro USD)','Ad group promotion ID','Product key']];
+inputs.getRange(`A8:L${rlast}`).values=raw.map(r=>fields.map(k=>r[k]??''));
+inputs.tables.add(`A7:L${rlast}`,true,'FeedItemSource').showFilterButton=true;
+inputs.getRange('A7:L7').format={fill:'#7C6470',font:{name:'Arial',size:10,bold:true,color:'#FFFFFF'},wrapText:true,rowHeight:44};
+inputs.getRange(`A7:L${rlast}`).format.columnWidth=22;
+inputs.getRange(`C7:D${rlast}`).format.columnWidth=60;
+inputs.getRange(`C8:D${rlast}`).format.wrapText=true;
+inputs.getRange(`A8:N${rlast}`).format.rowHeight=30;
+inputs.getRange(`A8:L${rlast}`).format.verticalAlignment='center';
+inputs.getRange(`B8:B${rlast}`).setNumberFormat('0');
+inputs.getRange(`K8:K${rlast}`).setNumberFormat('0');
+inputs.freezePanes.freezeRows(7);inputs.freezePanes.freezeColumns(2);
+wb.recalculate();
+console.log((await wb.inspect({kind:'region',sheetId:sheet.name,range:'A6:N12',maxChars:3500,tableMaxRows:7,tableMaxCols:14})).ndjson);
+console.log((await wb.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#NUM!|#SPILL!',options:{useRegex:true,maxResults:10},maxChars:1500})).ndjson);
+if(Math.abs(sheet.getRange('B6').values[0][0]-summary.spend)>.01)throw new Error('Spend reconciliation failed');
+if(Math.abs(sheet.getRange('E6').values[0][0]-summary.value)>.01)throw new Error('Value reconciliation failed');
+for(const [name,range,suffix] of [['Products','A2:I15','products'],['Products','J9:P15','product-detail'],['Feed item source','A2:H11','source']]){
+ const png=await wb.render({sheetName:name,range,scale:1.4,format:'png'});
+ await fs.writeFile(path.join(outputDir,`${suffix}-preview.png`),new Uint8Array(await png.arrayBuffer()));
+}
+await (await SpreadsheetFile.exportXlsx(wb)).save(path.join(outputDir,'pinterest-product-spend-review.xlsx'));
+console.log('Exported',products.length,'products',raw.length,'feed item / period rows');
