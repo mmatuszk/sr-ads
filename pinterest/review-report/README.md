@@ -27,3 +27,11 @@ The read-only report captures the analysis before human exclusions. The
 decision database and dated publication change log are authoritative for what
 was subsequently approved and applied. No report-generation command applies
 publication or advertising changes.
+
+## Google Docs delivery
+
+Use the repository's [report-sharing workflow](../../docs/google-docs-report-sharing.md)
+for a readable native Google Doc. `../scripts/export_review_google_doc.py`
+builds this report's Word intermediate from the existing local snapshot and
+authored narrative; it neither uploads files nor sends email. The workflow
+records the verified December 3 document and the conversion checks.

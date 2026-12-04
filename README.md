@@ -84,3 +84,10 @@ channel `scripts/` directories remain thin command-line entry points.
 - Record every live change in the channel's `changes/` folder with the date,
   reason, previous value, new value, and verification result.
 - Keep credentials and customer-level sensitive artifacts outside Git.
+
+## Sharing Reports
+
+For readable team reports in Google Drive, follow the
+[Google Docs report-sharing workflow](docs/google-docs-report-sharing.md).
+Publish native document content rather than uploading interactive HTML as the
+reader-facing report; retain the local analysis and HTML as source artifacts.
