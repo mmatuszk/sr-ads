@@ -23,6 +23,9 @@ all 3,524 published Shopify products to Meta. Each had one variant. The
 69 hidden records with missing attributes were previously unpublished and
 are outside this group.
 
+Catalog membership and ad eligibility are separate from whether a purchase
+event matches a catalog item. See the [sample purchase ID investigation](2026-12-19-meta-purchase-match.md).
+
 | Check | Products |
 | --- | ---: |
 | Shopify available for sale | 2,994 |
