@@ -41,6 +41,9 @@ These are Shopify publication counts, not confirmation of downstream
 sync or ad eligibility. The earlier 7,484 figure counted published members
 of the Eligible collection, not all products on the channel.
 
+The [December 19 catalog reconciliation](2026-12-19-meta-catalog-reconciliation.md)
+confirmed that all 3,524 published products were present in Meta.
+
 ## Audit and recovery
 
 Private records are outside Git in
