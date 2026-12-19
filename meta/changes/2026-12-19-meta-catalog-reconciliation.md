@@ -39,3 +39,5 @@ why Meta reported a different total.
 The private product list is outside Git at
 `~/sr-ads-runtime/changes/meta-pinterest-seed-2026-12-18/meta-missing-attributes-2026-12-19.md`.
 This read-only check verified catalog membership, not ad eligibility or delivery.
+See the [ad eligibility and stock check](2026-12-19-meta-ad-eligibility.md)
+for the distinction between catalog approval and ad delivery.
