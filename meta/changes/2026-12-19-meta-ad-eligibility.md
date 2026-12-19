@@ -68,5 +68,16 @@ products had shipping disabled, making them likely but unconfirmed matches:
 - [Clarence House Saarinen Melodic Jacquard](https://admin.shopify.com/store/5zudxd-i1/products/10412827410737)
 - [Scalamandre Jean Paul Gaultier Folk Indigo](https://admin.shopify.com/store/5zudxd-i1/products/10413206044977)
 
-Both had zero inventory and were unavailable for sale. Check shipping settings
-before restocking. No product, feed or campaign settings changed during this review.
+### Shopify shipping correction
+
+After the review, we enabled **Requires shipping** on the two variants above:
+Clarence House `51896651940145` and Scalamandre `51897501188401`. The only
+field submitted for each variant was `inventoryItem.requiresShipping`
+(`false` → `true`).
+
+Shopify returned no errors. A separate read confirmed both settings were
+enabled. Both variants remained sold out with zero inventory. SKUs, prices,
+inventory tracking and policy, product status and Facebook & Instagram
+publication were unchanged. No feed or campaign settings were edited.
+
+We have not verified whether Meta cleared the two warnings after sync.
