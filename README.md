@@ -12,7 +12,8 @@ them:
 - Google Ads API calls, reports, settings, and live mutations belong in
   `google/`.
 - Meta Ads records belong in `meta/changes/`. See the
-  [silkads setup, permissions and verification](meta/changes/2026-12-19-silkads-mcp.md).
+  [Advantage+ catalog sales launch](meta/changes/2026-12-19-advantage-plus-catalog-sales-launch.md)
+  and [silkads setup, permissions and verification](meta/changes/2026-12-19-silkads-mcp.md).
 - Pinterest-specific integrations and operations belong in `pinterest/`.
 - Logic intentionally reused across advertising platforms belongs in a
   purpose-specific top-level folder such as `audiences/`.
