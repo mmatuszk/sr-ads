@@ -1,20 +1,42 @@
 # Shopify collections for Meta catalog ads — 2026-12-17
 
-**December 18 decision:** [Shopify channel publication](2026-12-18-meta-publication-seed.md)
-now controls Meta assortment. The pilot and counts below predate the
-removals. Use fresh channel membership for any follow-up comparison.
+**Retired December 18, 2026.** [Shopify channel publication](2026-12-18-meta-publication-seed.md)
+now controls the Meta assortment. The collection rules and counts below are
+historical. Do not use these sets for campaigns or catalog verification.
+
+## December 18 — collection removal
+
+Commerce Manager showed neither Shopify-managed set in use. Shopify confirmed
+that only the two pilot collections referenced the private Excluded helper.
+We deleted the collections in dependency order:
+
+1. SR Ads — Eligible (`544784613681`)
+2. SR Ads — Conversion Drivers (`544784646449`)
+3. SR Ads — Excluded (`544784482609`), after rechecking for references
+
+Shopify returned the expected ID and no user errors for each deletion.
+A final lookup confirmed all three were absent. The before and after snapshots
+were identical across 18,759 products: publication membership on all six
+channels and values for `custom.ad_status`, `custom.ad_segment` and
+`custom.ad_cohorts` did not change. The Ad Status and Ad Segment definitions
+retained their choices, access and smart collection capabilities.
+
+Facebook & Instagram stayed at **3,524 published products**. The earlier
+4,022 product removals were a separate operation. This check did not verify
+downstream Meta catalog synchronization.
+
+Private records: `~/sr-ads-runtime/changes/meta-collection-retirement-2026-12-18/`
+contains `collections.json` (rules for reconstruction), `delete-0.json` through
+`delete-2.json` (Shopify responses), `before.json` and `after.json`.
+
+## Original pilot
 
 Pilot: use Shopify collection membership to screen products for Meta catalog
 ads without unpublishing individual products, adding a feed, or changing ads.
 No existing campaign was switched to these sets. A campaign using All Products
 or Designs That Inspire does **not** inherit the exclusions.
 
-For a future catalog campaign, select the desired SR Ads set and leave
-[Include other products from catalog](https://www.facebook.com/business/help/947391254197807)
-off wherever offered. That option permits delivery beyond a selected set and
-is particularly relevant to the smaller Conversion Drivers set.
-
-## Changes
+### Changes
 
 Enabled only `smartCollectionCondition` (false → true) on the existing product
 definitions `custom.ad_status` (240677814577) and `custom.ad_segment`
@@ -33,12 +55,10 @@ all other channels.
 | [SR Ads — Eligible](https://admin.shopify.com/store/5zudxd-i1/collections/544784613681) | ACTIVE products minus the helper | 7,457 | 7,455 |
 | [SR Ads — Conversion Drivers](https://admin.shopify.com/store/5zudxd-i1/collections/544784646449) | ACTIVE and Ad Segment = conversion_driver, minus the helper | 77 | 77 |
 
-Only exclude explicit `exclude` values; a blank ad status remains eligible.
-The two sets overlap. Both use [collection exclusions](https://help.shopify.com/en/manual/products/collections/create-collection),
-which Shopify limits to five collections per store. Do not remove or repurpose
-the helper while the ad collections reference it.
+The pilot excluded only explicit `exclude` values. Both sets used the private
+helper for [collection exclusions](https://help.shopify.com/en/manual/products/collections/create-collection).
 
-## Verification
+### Verification
 
 - Compared all three complete product ID sets with a separate scan of 18,759
   Shopify products. All matched. Of 7,517 products on the channel, 62 were
@@ -100,9 +120,7 @@ incomplete set membership, not a confirmed size limit or a known sync delay.
 
 ### Read-only recheck scheduled for December 19, 19:46 Pacific
 
-Recount distinct Shopify products published to 333778944305, then compare
-with the filtered Meta Products footer, not the rounded set card or variant
-count. Recheck the rule size and the IDs above; collection order can change.
-If counts converge, compare membership by ID before declaring a full match.
-Do not recreate collections or force a sync. No catalog or ad changes were
-made during the investigation.
+The scheduled check now compares the full Meta catalog (All products, no set
+filter) with Shopify publication `333778944305`. Compare distinct product IDs
+against the 3,524-product baseline and current publication where possible.
+Matching totals alone do not establish identical membership.
