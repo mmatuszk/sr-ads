@@ -1,5 +1,9 @@
 # Shopify collections for Meta catalog ads — 2026-12-17
 
+**December 18 decision:** [Shopify channel publication](2026-12-18-meta-publication-seed.md)
+now controls Meta assortment. The pilot and counts below predate the
+removals. Use fresh channel membership for any follow-up comparison.
+
 Pilot: use Shopify collection membership to screen products for Meta catalog
 ads without unpublishing individual products, adding a feed, or changing ads.
 No existing campaign was switched to these sets. A campaign using All Products
