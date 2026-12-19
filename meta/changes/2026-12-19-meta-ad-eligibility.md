@@ -27,16 +27,36 @@ are outside this group.
 | --- | ---: |
 | Shopify available for sale | 2,994 |
 | Shopify unavailable for sale | 530 |
-| Meta: Eligible + In stock | 2,971 |
+| Meta: Eligible + In stock (displayed total) | 2,971 |
+| Shopify available products matched by ID in those results | 2,994 |
 | Meta: Eligible + Out of stock | 530 |
 | Meta: Not eligible | 0 |
 | Meta: Not approved | 0 |
 
-The [Commerce Manager](https://business.facebook.com/commerce/1490344239131787/products?business_id=573991160886888)
-stock filters with Shopify as the source accounted for 3,501 products.
-The 23-product difference remains unexplained. Do not treat it as 23
-rejections or report Shopify's 2,994 as confirmed ad-ready inventory.
-Compare content IDs with Shopify variant IDs if an exact count is needed.
+## Why the displayed count was 23 short
+
+**No available Shopify products were missing.** With Shopify selected as
+the data source and **Eligible + In stock** applied, [Commerce Manager](https://business.facebook.com/commerce/1490344239131787/products?business_id=573991160886888)
+displayed 2,971 results but returned 2,998 distinct content IDs across
+30 pages (29 × 100 plus 98 on the last page). The footer understated the
+row count by 27. Four of those rows were previously unpublished, hidden
+records from the group of 69 above:
+
+| Product | Meta content ID |
+| --- | --- |
+| Barbara Wornum Watercolor | `51897437749553` |
+| Jean Paul Gaultier Cabaret | `51897443778865` |
+| Scalamandre Le Treillage | `51897453248817` |
+| Scalamandre Stan Hwet | `51897453478193` |
+
+After excluding those four rows, the remaining 2,994 IDs matched Shopify's
+published, available-for-sale variant IDs exactly. The apparent gap was a
+reporting discrepancy, not 23 rejections. No feed changes were needed.
+
+For future checks, read through the last row, deduplicate content IDs and
+compare both directions against Shopify. Check unexpected IDs against the
+removal log before taking action. This verifies inclusion in the filtered
+results, not actual ad delivery.
 
 ## Delivery warnings
 
