@@ -65,8 +65,10 @@ Ads Manager's URL builder confirmed these seven parameters:
 utm_source={{site_source_name}}&utm_medium=paid_social&utm_campaign=advantage_plus_catalog_sales_us&utm_id={{campaign.id}}&utm_term={{adset.id}}&utm_content={{ad.id}}_{{placement}}&utm_source_platform=meta
 ```
 
-After the start, check approval, impressions and spend in Ads Manager.
-Verify the resolved parameters in Shopify and GA4 after a real ad click.
+The [December 20 delivery and tracking check](2026-12-20-advantage-plus-catalog-sales-24h.md)
+confirmed delivery and tagged sessions in Shopify and GA4. No attributed
+purchase was available to verify purchase tracking.
+
 When reviewing purchases, separate [managed samples](2026-12-19-meta-purchase-match.md)
 from regular items. The pre-launch 31.8% purchase match rate measured
 catalog ID matching, not the percentage of orders the pixel recorded.
