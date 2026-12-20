@@ -5,9 +5,10 @@ GA4 both recorded tagged visits from Facebook and Instagram. Neither showed
 a campaign purchase, so we could verify traffic attribution but not purchase
 tracking end to end.
 
-The reporting window ran from the [scheduled launch](2026-12-19-advantage-plus-catalog-sales-launch.md)
+The original check ran from the [scheduled launch](2026-12-19-advantage-plus-catalog-sales-launch.md)
 at 2:00 PM on December 19 to 1:40 PM on December 20, 2026, Pacific time
-(23 hours and 40 minutes). These are the results available at that cutoff.
+(23 hours and 40 minutes). The two follow-up comparisons below use the
+same start time and their own December 20 cutoffs.
 
 ## Meta delivery and spend
 
@@ -55,5 +56,62 @@ Shopify recorded two Instagram Feed sessions and GA4 recorded one. The
 latest event visible across GA4 was at 10:47 AM Pacific. Reporting lag
 could explain the difference, but the cause was not confirmed.
 
+## Facebook and Instagram: clicks and landing page views
+
+At **1:54 PM Pacific**, Meta's publisher breakdown still matched the
+$43.43 campaign total. Instagram cost less per link click ($2.04 vs.
+$2.97), but **Facebook cost less per landing page view** ($2.97 vs.
+$4.08). Meta recorded 9 landing page views for 9 outbound clicks on
+Facebook and 4 views for 7 outbound clicks on Instagram.
+
+| Meta Ads metric | Facebook | Instagram | Threads | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Spend (USD) | $26.71 | $16.33 | $0.39 | $43.43 |
+| Share of spend | 61.5% | 37.6% | 0.9% | 100.0% |
+| Impressions | 276 | 241 | 43 | 560 |
+| Clicks (all) | 12 | 12 | 0 | 24 |
+| Cost per click (all) | $2.23 | $1.36 | — | $1.81 |
+| Link clicks | 9 | 8 | 0 | 17 |
+| Cost per link click | $2.97 | $2.04 | — | $2.55 |
+| Outbound clicks | 9 | 7 | 0 | 16 |
+| Cost per outbound click | $2.97 | $2.33 | — | $2.71 |
+| Landing page views | 9 | 4 | 0 | 13 |
+| Cost per landing page view | $2.97 | $4.08 | — | $3.34 |
+
+All clicks include interactions that stayed on Meta. Only outbound
+clicks led off the platform. Meta counts landing page views separately
+from Shopify and GA4 sessions.
+
+## Cost per click compared with Pinterest and Google
+
+At **1:58 PM Pacific**, Meta's **$2.73 per outbound click** was 1.8×
+the cost on Pinterest, 2.7× the Google Ads average and 3.2× the cost
+on Google Performance Max-2. Since 1:54 PM, Meta had recorded $0.24
+more spend, one more impression and no new clicks.
+
+| Campaign or platform | Spend (USD) | Impressions | Clicks | CPC | Click-through rate | CPM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Meta catalog sales** | **$43.67** | **561** | **16** | **$2.73** | **2.85%** | **$77.84** |
+| Facebook | $26.86 | 277 | 9 | $2.98 | 3.25% | $96.97 |
+| Instagram | $16.42 | 241 | 7 | $2.35 | 2.90% | $68.13 |
+| Threads | $0.39 | 43 | 0 | — | 0.00% | $9.07 |
+| Pinterest Catalog Sales | $152.76 | 4,816 | 101 | $1.51 | 2.10% | $31.72 |
+| Google Ads overall | $173.47 | 14,190 | 172 | $1.01 | 1.21% | $12.22 |
+| Google Performance Max-2 | $141.83 | 14,129 | 165 | $0.86 | 1.17% | $10.04 |
+
+Meta and Pinterest count outbound clicks here. Google Ads reports ad
+clicks, which are not necessarily outbound visits. CPC is total spend
+divided by the corresponding click count. Meta includes Facebook,
+Instagram and Threads. Google Ads includes Max-2 and Scalamandre Search.
+The Google Ads and Pinterest APIs supplied hourly data from launch to
+the check, including the partial final hour.
+
+Meta had a higher outbound click-through rate than Pinterest (2.85% vs.
+2.10%), but that did not offset the higher cost per 1,000 impressions
+(CPM): $77.84 vs. $31.72. With just 16 outbound clicks, it is too early
+to judge Meta's return on ad spend.
+
 **Decision:** Leave the $30 daily budget and all settings unchanged.
-The December 27 review will check spend, purchases, purchase value and ROAS.
+The December 27 review will check spend, purchases, purchase value and
+ROAS, repeat the Facebook and Instagram breakdown and compare CPC across
+channels for December 20–26, seven complete Pacific days.
