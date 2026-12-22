@@ -14,7 +14,8 @@ them:
 - Meta Ads records belong in `meta/changes/`. See the
   [Advantage+ catalog sales launch](meta/changes/2026-12-19-advantage-plus-catalog-sales-launch.md)
   and [silkads setup, permissions and verification](meta/changes/2026-12-19-silkads-mcp.md).
-- Pinterest-specific integrations and operations belong in `pinterest/`.
+- Pinterest-specific integrations and operations belong in `pinterest/`. See
+  the [Standard API access request and follow-up](pinterest/changes/2026-12-22-standard-api-access-follow-up.md).
 - Logic intentionally reused across advertising platforms belongs in a
   purpose-specific top-level folder such as `audiences/`.
 - Cross-channel demand and business analysis belongs in `business-trends/`.
